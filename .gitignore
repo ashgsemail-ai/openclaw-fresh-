@@ -1,0 +1,13 @@
+# Environment secrets — never commit
+.env
+
+# OpenClaw runtime state and workspace
+config/
+workspace/
+
+# Docker generated files
+docker-compose.extra.yml
+
+# OS artefacts
+.DS_Store
+Thumbs.db
