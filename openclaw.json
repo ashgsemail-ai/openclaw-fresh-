@@ -1,0 +1,62 @@
+// ~/.openclaw/openclaw.json  (or ./config/openclaw.json for Docker deployments)
+//
+// OpenClaw configuration with Supabase skill enabled.
+// JSON5 format: comments and trailing commas are supported.
+// After editing, run `openclaw doctor` to validate.
+//
+// Full reference: https://docs.openclaw.ai/gateway/configuration-reference
+{
+  // Agent workspace — where files are read/written during sessions.
+  agents: {
+    defaults: {
+      workspace: "~/.openclaw/workspace",
+
+      // Primary model + fallback.  Replace with the model you have access to.
+      model: {
+        primary: "anthropic/claude-sonnet-4-5",
+        fallbacks: ["openai/gpt-5.2"],
+      },
+    },
+  },
+
+  // Skills — enable the Supabase skill so the agent can query your database.
+  skills: {
+    entries: {
+      supabase: {
+        enabled: true,
+        // Credentials are read from the SUPABASE_URL / SUPABASE_SERVICE_KEY
+        // environment variables set in your .env file.
+        // You can also inline them here (not recommended for shared repos):
+        // config: {
+        //   url: "https://your-project-ref.supabase.co",
+        //   serviceKey: "your-service-role-key",
+        // },
+      },
+    },
+  },
+
+  // Channels — uncomment and fill in the token for the channel(s) you use.
+  // channels: {
+  //   telegram: {
+  //     enabled: true,
+  //     botToken: "${TELEGRAM_BOT_TOKEN}",
+  //     dmPolicy: "pairing",   // pairing | allowlist | open | disabled
+  //   },
+  //   discord: {
+  //     enabled: true,
+  //     botToken: "${DISCORD_BOT_TOKEN}",
+  //     dmPolicy: "pairing",
+  //   },
+  //   slack: {
+  //     enabled: true,
+  //     botToken: "${SLACK_BOT_TOKEN}",
+  //     appToken: "${SLACK_APP_TOKEN}",
+  //     dmPolicy: "pairing",
+  //   },
+  // },
+
+  // Gateway network settings.
+  gateway: {
+    // bind: "lan"  // "lan" = all interfaces, "loopback" = 127.0.0.1 only
+  },
+}
